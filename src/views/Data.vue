@@ -78,8 +78,8 @@
         <div class="loc-ft">
           <QxIcon name="info" />
           <span>
-            <b>配套率按企业数量加权</b>，不是按采购金额加权。按金额加权会更低，
-            因为车规级芯片、部分高端传感器这类高价值件仍以外购为主。
+            <b>配套率按企业数量加权</b>，不是按采购金额加权。配套率低于 90% 的区域以红字标出，表示该区域存在配套缺口；
+            按金额加权会更低，因为车规级芯片、部分高端传感器这类高价值件仍以外购为主。
             区域数据为各区公开口径，合计与全市数据不可直接对应。
           </span>
         </div>
@@ -105,7 +105,7 @@
             <div class="ser-body">
               <div v-for="(s, i) in SERIES" :key="s.y" class="ser-it">
                 <span class="ser-v mono">{{ s.out }}</span>
-                <i class="ser-bar" :style="{ height: (s.out / 40 * 130) + 'px' }" />
+                <i class="ser-bar" :style="{ height: (s.out / 2658.5 * 130) + 'px' }" />
                 <span class="ser-x mono">{{ s.y }}</span>
               </div>
             </div>
@@ -155,8 +155,8 @@
               <div class="ex">
                 <div v-for="(y, i) in EXPORT.years" :key="y" class="ex-c">
                   <div class="ex-bars">
-                    <i class="ex-a" :style="{ height: (EXPORT.amt[i] / 4.5 * 72) + 'px' }" />
-                    <i class="ex-c2" :style="{ height: (EXPORT.countries[i] / 90 * 72) + 'px' }" />
+                    <i class="ex-a" :style="{ height: (EXPORT.amt[i] / 278 * 72) + 'px' }" />
+                    <i class="ex-c2" :style="{ height: (EXPORT.countries[i] / 150 * 72) + 'px' }" />
                   </div>
                   <span class="ex-y mono">{{ y }}</span>
                   <span class="ex-v mono">{{ EXPORT.amt[i] }}</span>
